@@ -1,0 +1,92 @@
+@import "tailwindcss";
+
+@layer base {
+  :root {
+    --pastel-pink: #FFD6E7;
+    --soft-lavender: #E6DDF8;
+    --cream: #FFF8F0;
+    --baby-pink: #FCE4EC;
+    --white: #FFFFFF;
+    --light-peach: #FFE5D0;
+    --ink: #3D2C35;
+    --ink-soft: #6E5663;
+  }
+
+  body {
+    font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+    background-color: var(--cream);
+    color: var(--ink);
+    overflow-x: hidden;
+  }
+}
+
+.font-serif-display {
+  font-family: 'Playfair Display', 'Cormorant Garamond', Georgia, serif;
+}
+
+.font-handwriting {
+  font-family: 'Caveat', cursive;
+}
+
+/* Subtle paper grain texture overlay */
+.paper-texture {
+  background-image: radial-gradient(rgba(61, 44, 53, 0.035) 1px, transparent 0);
+  background-size: 22px 22px;
+}
+
+/* Lined stationery for the letter */
+.letter-lines {
+  background-image: repeating-linear-gradient(
+    transparent,
+    transparent 31px,
+    rgba(255, 182, 213, 0.28) 31px,
+    rgba(255, 182, 213, 0.28) 32px
+  );
+  line-height: 32px;
+}
+
+/* Washi tape effect */
+.washi-tape {
+  position: relative;
+  backdrop-filter: blur(2px);
+  box-shadow: 0 2px 6px rgba(61, 44, 53, 0.08);
+}
+
+.washi-tape::before,
+.washi-tape::after {
+  content: '';
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 6px;
+  background: inherit;
+  opacity: 0.7;
+}
+
+@keyframes floatSlow {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(2deg);
+  }
+}
+
+@keyframes flicker {
+  0%, 100% {
+    transform: scale(1) rotate(-2deg);
+    opacity: 0.95;
+  }
+  50% {
+    transform: scale(1.08, 0.94) rotate(2deg);
+    opacity: 1;
+  }
+}
+
+.animate-float-slow {
+  animation: floatSlow 5s ease-in-out infinite;
+}
+
+.animate-flicker {
+  animation: flicker 0.9s ease-in-out infinite;
+}
